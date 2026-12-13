@@ -1,8 +1,8 @@
 # unyaml
 
-[![downloads](https://img.shields.io/npm/dm/unyaml?style=flat-square)](https://www.npmjs.com/package/unyaml)
-[![npm](https://img.shields.io/npm/v/unyaml?style=flat-square)](https://www.npmjs.com/package/unyaml)
-[![GitHub](https://img.shields.io/github/license/shigma/unyaml?style=flat-square)](https://github.com/shigma/unyaml/blob/master/LICENSE)
+[![downloads](https://img.shields.io/npm/dm/@cordisjs/unyaml?style=flat-square)](https://www.npmjs.com/package/@cordisjs/unyaml)
+[![npm](https://img.shields.io/npm/v/@cordisjs/unyaml?style=flat-square)](https://www.npmjs.com/package/@cordisjs/unyaml)
+[![GitHub](https://img.shields.io/github/license/cordiverse/unyaml?style=flat-square)](https://github.com/cordiverse/unyaml/blob/main/LICENSE)
 
 Universal YAML loader. Works in Node.js (CJS `require` / ESM `import`), [esbuild](https://esbuild.github.io/) and [Vite](https://vitejs.dev/) — one package, one mental model.
 
@@ -15,13 +15,13 @@ Node.js `^22.15 || >=24` is required.
 CJS:
 
 ```sh
-node -r unyaml path/to/index.cjs
+node -r @cordisjs/unyaml path/to/index.cjs
 ```
 
 ESM:
 
 ```sh
-node --import unyaml path/to/index.mjs
+node --import @cordisjs/unyaml path/to/index.mjs
 ```
 
 ### Manually import
@@ -29,14 +29,14 @@ node --import unyaml path/to/index.mjs
 CJS:
 
 ```js
-require('unyaml')
+require('@cordisjs/unyaml')
 require('path/to/file.yml') // now it works!
 ```
 
 ESM:
 
 ```js
-import 'unyaml'
+import '@cordisjs/unyaml'
 const data = await import('path/to/file.yml')
 ```
 
@@ -44,7 +44,7 @@ const data = await import('path/to/file.yml')
 
 ```js
 import esbuild from 'esbuild'
-import unyaml from 'unyaml/esbuild'
+import unyaml from '@cordisjs/unyaml/esbuild'
 
 await esbuild.build({
   entryPoints: ['src/index.ts'],
@@ -70,7 +70,7 @@ unyaml({
 ```js
 // vite.config.ts
 import { defineConfig } from 'vite'
-import unyaml from 'unyaml/vite'
+import unyaml from '@cordisjs/unyaml/vite'
 
 export default defineConfig({
   plugins: [unyaml()],
@@ -90,13 +90,13 @@ unyaml({
 
 ## TypeScript support
 
-To silence `Cannot find module 'file.yml' or its corresponding type declarations.` errors, add `unyaml/types` to `compilerOptions.types` in `tsconfig.json`:
+To silence `Cannot find module 'file.yml' or its corresponding type declarations.` errors, add `@cordisjs/unyaml/types` to `compilerOptions.types` in `tsconfig.json`:
 
 ```json
 {
   "compilerOptions": {
     "types": [
-      "unyaml/types"
+      "@cordisjs/unyaml/types"
     ]
   }
 }
